@@ -1,0 +1,54 @@
+# Keil MDK 编译中间文件与产物（不提交）
+MDK-ARM/A01_uart/
+*.o
+*.d
+*.crf
+*.dep
+*.lnp
+*.axf
+*.hex
+*.bin
+*.map
+*.lst
+*.sct
+*.build_log.htm
+*.htm
+*.iex
+
+# Keil 个人界面配置（每台机器不同，必须忽略）
+*.uvguix.*
+*.uvoptx
+JLinkLog.txt
+EventRecorderStub.scvd
+
+# 系统与编辑器杂项
+Thumbs.db
+desktop.ini
+.vscode/
+.DS_Store
+
+# 保留工程文件
+!*.uvprojx
+!*.ioc
+
+# ── CMSIS 中用不到的组件（CubeMX 会整包拷过来，约 80MB）──
+# F103C8T6 是 Cortex-M3、只有 64KB Flash，下面这些一个都不会被编译
+Drivers/CMSIS/DSP/
+Drivers/CMSIS/NN/
+Drivers/CMSIS/Lib/
+Drivers/CMSIS/Core_A/
+Drivers/CMSIS/RTOS/
+Drivers/CMSIS/RTOS2/
+Drivers/CMSIS/docs/
+
+# CubeMX 内部缓存（.ioc 才是真正的配置源）
+.mxproject
+
+# ── 视频证据不进仓库 ──
+# 视频体积大（一条几十 MB），git 存二进制是整份快照，会把仓库撑大并拖慢队友 clone。
+# 视频统一存放于仓库外的 D:\stm32_cube\evidence\，由 doc/ 下的测试记录引用文件名。
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
